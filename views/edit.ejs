@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Student</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; }
+    label { display: block; margin-top: 15px; font-weight: bold; }
+    input, textarea { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    .error { color: red; margin-top: 3px; font-size: 14px; }
+    button { margin-top: 20px; padding: 10px 20px; }
+  </style>
+</head>
+<body>
+  <h2>Edit Student Information</h2>
+
+  <% if (errors.length > 0) { %>
+    <ul style="color:red">
+      <% errors.forEach(e => { %>
+        <li><%= e.msg %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <form method="POST" action="/students/update/<%= student.id %>">
+    <label>Name:</label>
+    <input type="text" name="name" value="<%= student.name %>">
+
+    <label>Class Roll:</label>
+    <input type="text" name="roll" value="<%= student.roll %>">
+
+    <label>Department:</label>
+    <input type="text" name="department" value="<%= student.department %>">
+
+    <label>Year:</label>
+    <input type="text" name="year" value="<%= student.year %>">
+
+    <label>Semester:</label>
+    <input type="text" name="semester" value="<%= student.semester %>">
+
+    <label>Address:</label>
+    <textarea name="address" rows="3"><%= student.address %></textarea>
+
+    <button type="submit">Update</button>
+    <a href="/students">Cancel</a>
+  </form>
+</body>
+</html>

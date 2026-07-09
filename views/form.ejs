@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Information Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; }
+    label { display: block; margin-top: 15px; font-weight: bold; }
+    input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    .error { color: red; margin-top: 3px; font-size: 14px; }
+    button { margin-top: 20px; padding: 10px 20px; }
+  </style>
+</head>
+<body>
+  <h2>Student Information Form</h2>
+
+  <form method="POST" action="/submit">
+    <label>Name:</label>
+    <input type="text" name="name" value="<%= old.name || '' %>">
+    <% errors.filter(e => e.path === 'name').forEach(e => { %>
+      <div class="error"><%= e.msg %></div>
+    <% }) %>
+
+    <label>Class Roll:</label>
+    <input type="text" name="roll" value="<%= old.roll || '' %>">
+    <% errors.filter(e => e.path === 'roll').forEach(e => { %>
+      <div class="error"><%= e.msg %></div>
+    <% }) %>
+
+    <label>Department:</label>
+    <input type="text" name="department" value="<%= old.department || '' %>">
+    <% errors.filter(e => e.path === 'department').forEach(e => { %>
+      <div class="error"><%= e.msg %></div>
+    <% }) %>
+
+    <label>Year:</label>
+    <input type="text" name="year" value="<%= old.year || '' %>">
+    <% errors.filter(e => e.path === 'year').forEach(e => { %>
+      <div class="error"><%= e.msg %></div>
+    <% }) %>
+
+    <label>Semester:</label>
+    <input type="text" name="semester" value="<%= old.semester || '' %>">
+    <% errors.filter(e => e.path === 'semester').forEach(e => { %>
+      <div class="error"><%= e.msg %></div>
+    <% }) %>
+
+    <label>Address:</label>
+    <textarea name="address" rows="3"><%= old.address || '' %></textarea>
+    <% errors.filter(e => e.path === 'address').forEach(e => { %>
+      <div class="error"><%= e.msg %></div>
+    <% }) %>
+
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>

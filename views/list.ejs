@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Students</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    td, th { border: 1px solid #333; padding: 10px; text-align: left; }
+    th { background-color: #f0f0f0; }
+    .btn { margin-right: 5px; }
+    .pagination { margin-top: 15px; }
+    .pagination a { margin-right: 8px; text-decoration: none; }
+    .pagination a.active { font-weight: bold; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h2>All Students</h2>
+  <a href="/">+ Add New Student</a>
+
+  <form method="GET" action="/students" style="margin-top:15px">
+    <input type="text" name="search" value="<%= search %>" placeholder="Search by name or department">
+    <button type="submit">Search</button>
+  </form>
+
+  <table>
+    <tr>
+      <th>Name</th><th>Roll</th><th>Department</th><th>Year</th><th>Semester</th><th>Address</th><th>Actions</th>
+    </tr>
+    <% students.forEach(s => { %>
+      <tr>
+        <td><%= s.name %></td>
+        <td><%= s.roll %></td>
+        <td><%= s.department %></td>
+        <td><%= s.year %></td>
+        <td><%= s.semester %></td>
+        <td><%= s.address %></td>
+        <td>
+          <a class="btn" href="/students/edit/<%= s.id %>">Edit</a>
+          <form action="/students/delete/<%= s.id %>" method="POST" style="display:inline">
+            <button type="submit" onclick="return confirm('Sure you want to delete?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+
+  <div class="pagination">
+    <% for (let i = 1; i <= totalPages; i++) { %>
+      <a href="/students?page=<%= i %>&search=<%= search %>" class="<%= i == page ? 'active' : '' %>">
+        <%= i %>
+      </a>
+    <% } %>
+  </div>
+</body>
+</html>
